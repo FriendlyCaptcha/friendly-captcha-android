@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.4
+**Date**: 2026-12-23
+
+* Update embedded `@friendlycaptcha/sdk` to latest version ([v1.1.5](https://www.npmjs.com/package/@friendlycaptcha/sdk/v/1.1.5)).
+
 ## 1.1.2
 **Date**: 2026-01-20
 

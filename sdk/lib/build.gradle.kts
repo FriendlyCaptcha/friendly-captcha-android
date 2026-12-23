@@ -12,7 +12,7 @@ plugins {
     id("com.vanniktech.maven.publish")
 }
 
-val sdkVersion by extra("1.1.3")
+val sdkVersion by extra("1.1.4")
 val sdkName by extra("friendly-captcha-android")
 
 android {
