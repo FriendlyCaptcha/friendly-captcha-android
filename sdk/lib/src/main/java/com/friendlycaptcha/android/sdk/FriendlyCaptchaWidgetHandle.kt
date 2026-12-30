@@ -9,6 +9,7 @@ package com.friendlycaptcha.android.sdk
 import android.annotation.SuppressLint
 import android.content.Context
 import android.content.Intent
+import android.graphics.Color
 import android.net.Uri
 import android.os.Build
 import android.util.TypedValue
@@ -148,6 +149,8 @@ class FriendlyCaptchaWidgetHandle(
                 return false
             }
         }
+        // Same for the WebView, the page doesn't fill it completely.
+        setBackgroundColor(Color.TRANSPARENT)
         settings.javaScriptEnabled = true
         settings.domStorageEnabled = true
         webChromeClient = object : WebChromeClient() {
@@ -226,6 +229,8 @@ class FriendlyCaptchaWidgetHandle(
                 ViewGroup.LayoutParams.MATCH_PARENT,
             )
             radius = br
+            // CardView is white by default, which shows as a light edge around dark widgets.
+            setCardBackgroundColor(Color.TRANSPARENT)
             // Prevent a drop shadow
             cardElevation = 0.0f
             addView(constraintLayoutInner)
