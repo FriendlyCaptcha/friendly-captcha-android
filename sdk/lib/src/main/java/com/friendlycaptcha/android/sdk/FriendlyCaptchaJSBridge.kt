@@ -6,6 +6,8 @@
  */
 package com.friendlycaptcha.android.sdk
 
+import android.os.Handler
+import android.os.Looper
 import android.webkit.JavascriptInterface
 import android.webkit.WebView
 import org.json.JSONObject
@@ -46,11 +48,18 @@ internal class FriendlyCaptchaJSBridge(
             "UTF-8",
         )
 
-        (webView.context as? android.app.Activity)?.runOnUiThread {
+        // Don't depend on the Context being an Activity: it is often a wrapper (e.g. in Fragments
+        // using Hilt, or a ContextThemeWrapper), and the message must not be silently dropped.
+        val send = Runnable {
             // We use `loadUrl` instead of `evaluateJavascript` to support Android < 4.4.
             webView.loadUrl("javascript:window.receiveMessage(%27$encoded%27)")
         }
 
+        if (Looper.myLooper() == Looper.getMainLooper()) {
+            send.run()
+        } else {
+            Handler(Looper.getMainLooper()).post(send)
+        }
     }
 
     /**
