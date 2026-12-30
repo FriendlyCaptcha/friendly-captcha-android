@@ -281,11 +281,11 @@ class FriendlyCaptchaWidgetHandle(
         when (json.getString("type")) {
             "ready" -> {
                 _id = json.getString("id")
-                if (startPending) {
-                    start()
-                    startPending = false
-                }
                 isReady = true
+                if (startPending) {
+                    startPending = false
+                    start()
+                }
             }
             FriendlyCaptchaWidgetEvent.WIDGET_COMPLETE -> {
                 val event = FriendlyCaptchaWidgetCompleteEvent.fromJson(json.getJSONObject("detail"))
@@ -301,6 +301,8 @@ class FriendlyCaptchaWidgetHandle(
             }
             FriendlyCaptchaWidgetEvent.WIDGET_STATECHANGE -> {
                 val event = FriendlyCaptchaWidgetStateChangeEvent.fromJson(json.getJSONObject("detail"))
+                _state = event.state
+                _response = event.response
                 onStateChange?.invoke(event)
             }
             else -> {

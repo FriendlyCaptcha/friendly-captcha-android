@@ -12,7 +12,7 @@ plugins {
     id("com.vanniktech.maven.publish")
 }
 
-val sdkVersion by extra("1.1.4")
+val sdkVersion by extra("1.1.5")
 val sdkName by extra("friendly-captcha-android")
 
 android {
@@ -21,10 +21,18 @@ android {
 
     defaultConfig {
         minSdk = 16
+        // The instrumented test APK exceeds 64K method references, which needs multidex below API 21.
+        multiDexEnabled = true
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
         buildConfigField("String", "SDK_VERSION", "\"$sdkVersion\"")
         buildConfigField("String", "SDK_NAME", "\"$sdkName\"")
+    }
+
+    // Without this the test app targets minSdk, and newer Android versions cover its Activity with a
+    // permission review screen.
+    testOptions {
+        targetSdk = 34
     }
 
     buildTypes {

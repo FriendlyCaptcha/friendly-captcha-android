@@ -17,9 +17,9 @@ repositories {
 }
 
 dependencies {
-    implementation "com.friendlycaptcha.android:friendly-captcha-android:1.1.4"
+    implementation "com.friendlycaptcha.android:friendly-captcha-android:1.1.5"
     // Or for `build.gradle.kts`
-    // implementation("com.friendlycaptcha.android:friendly-captcha-android:1.1.4")
+    // implementation("com.friendlycaptcha.android:friendly-captcha-android:1.1.5")
 }
 ```
 
