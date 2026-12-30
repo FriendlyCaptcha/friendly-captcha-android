@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.5
+**Date**: 2026-12-30
+
+* Fix `start()` and `reset()` doing nothing when the SDK's `Context` is not directly an `Activity` (#16).
+* Fix `start()` being lost when called before the widget is ready.
+* Fix `state` and `response` on the widget handle not updating.
+
 ## 1.1.4
 **Date**: 2026-12-23
 
