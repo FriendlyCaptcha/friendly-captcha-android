@@ -21,6 +21,8 @@ android {
 
     defaultConfig {
         minSdk = 16
+        // The instrumented test APK exceeds 64K method references, which needs multidex below API 21.
+        multiDexEnabled = true
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
         buildConfigField("String", "SDK_VERSION", "\"$sdkVersion\"")
