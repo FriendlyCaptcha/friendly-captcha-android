@@ -29,6 +29,12 @@ android {
         buildConfigField("String", "SDK_NAME", "\"$sdkName\"")
     }
 
+    // Without this the test app targets minSdk, and newer Android versions cover its Activity with a
+    // permission review screen.
+    testOptions {
+        targetSdk = 34
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = false
